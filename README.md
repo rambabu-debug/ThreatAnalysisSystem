@@ -40,21 +40,22 @@ Generated jar:
 
 ## Docker Deployment
 
-1. Build the jar first:
+1. Build the image with Compose:
 
 ```powershell
-./gradlew.bat clean bootJar
+docker compose build
 ```
 
-2. Build image:
+2. Run container:
+
+```powershell
+docker compose up -d
+```
+
+If you prefer a direct Docker command:
 
 ```powershell
 docker build -t threat-analysis-system:latest .
-```
-
-3. Run container:
-
-```powershell
 docker run -p 8080:8080 --name threat-analysis-app threat-analysis-system:latest
 ```
 
