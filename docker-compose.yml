@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  threat-analysis-system:
+    build: .
+    image: threat-analysis-system:latest
+    container_name: threat-analysis-system
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    restart: unless-stopped
+

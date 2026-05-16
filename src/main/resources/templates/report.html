@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Threat Analysis Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="hero">
+        <h1 th:text="${title}">Vulnerability Assessment &amp; Threat Analysis System</h1>
+        <p th:text="${summary}"></p>
+    </header>
+
+    <section class="panel">
+        <h2>Assessment Tooling</h2>
+        <ul>
+            <li th:each="tool : ${tools}" th:text="${tool}"></li>
+        </ul>
+    </section>
+
+    <section class="panel">
+        <h2>Security Tools Catalog (Defensive Use)</h2>
+        <p class="panel-note">This project intentionally covers defensive monitoring, prevention, and response capabilities for real-world operations.</p>
+        <div class="card-grid">
+            <article class="card" th:each="toolCategory : ${securityToolsCatalog}">
+                <h3 th:text="${toolCategory.title()}"></h3>
+                <p th:text="${toolCategory.body()}"></p>
+                <a class="reference-link" th:if="${toolCategory.referenceUrl() != null}" th:href="${toolCategory.referenceUrl()}" target="_blank" rel="noopener noreferrer" th:text="${toolCategory.referenceLabel()}">Technical reference</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Critical Security Findings</h2>
+        <div class="card-grid">
+            <article class="card" th:each="finding : ${findings}">
+                <h3 th:text="${finding.title()}"></h3>
+                <p th:text="${finding.body()}"></p>
+                <a class="reference-link" th:if="${finding.referenceUrl() != null}" th:href="${finding.referenceUrl()}" target="_blank" rel="noopener noreferrer" th:text="${finding.referenceLabel()}">Technical reference</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Proposed Mitigation Strategies</h2>
+        <div class="card-grid">
+            <article class="card" th:each="mitigation : ${mitigations}">
+                <h3 th:text="${mitigation.title()}"></h3>
+                <p th:text="${mitigation.body()}"></p>
+                <a class="reference-link" th:if="${mitigation.referenceUrl() != null}" th:href="${mitigation.referenceUrl()}" target="_blank" rel="noopener noreferrer" th:text="${mitigation.referenceLabel()}">Implementation guide</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>How to Secure the System (Practical Guide)</h2>
+        <div class="card-grid">
+            <article class="card" th:each="practice : ${securityPractices}">
+                <h3 th:text="${practice.title()}"></h3>
+                <p th:text="${practice.body()}"></p>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Networking Security Playbook (Long-Form Guide)</h2>
+        <div class="stacked-list">
+            <article class="card" th:each="chapter : ${networkingGuide}">
+                <h3 th:text="${chapter.title()}"></h3>
+                <p th:text="${chapter.body()}"></p>
+                <a class="reference-link" th:if="${chapter.referenceUrl() != null}" th:href="${chapter.referenceUrl()}" target="_blank" rel="noopener noreferrer" th:text="${chapter.referenceLabel()}">Architecture reference</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Real-Time Defense Workflow</h2>
+        <div class="card-grid">
+            <article class="card" th:each="action : ${realtimeDefenseActions}">
+                <h3 th:text="${action.title()}"></h3>
+                <p th:text="${action.body()}"></p>
+                <a class="reference-link" th:if="${action.referenceUrl() != null}" th:href="${action.referenceUrl()}" target="_blank" rel="noopener noreferrer" th:text="${action.referenceLabel()}">Operations reference</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel ethical">
+        <h2>Responsible Disclosure & Ethical Testing</h2>
+        <p th:text="${ethicalNotice}"></p>
+    </section>
+</div>
+</body>
+</html>
+
